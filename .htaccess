@@ -1,0 +1,8 @@
+# Bloqueia acesso direto ao config.php
+<Files "config.php">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Bloqueia listagem de pastas
+Options -Indexes

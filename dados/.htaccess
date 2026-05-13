@@ -1,0 +1,3 @@
+# Bloqueia acesso direto a esta pasta (arquivos .json com dados sensíveis)
+Order allow,deny
+Deny from all

@@ -1,0 +1,2 @@
+# Permite acesso público às páginas geradas, mas impede listagem
+Options -Indexes

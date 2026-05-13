@@ -1,0 +1,294 @@
+==========================================================
+  CRIADOR DE PÁGINAS FÁCIL — INSTRUÇÕES DE INSTALAÇÃO
+==========================================================
+
+Este sistema é feito para rodar na Hostinger (ou qualquer
+hospedagem com PHP 7.4+). Você sobe os arquivos uma vez e
+depois usa quantas vezes quiser pelo seu domínio.
+
+==========================================================
+  PASSO 1 — ANTES DE SUBIR: TROCAR A SENHA
+==========================================================
+
+Abra o arquivo "config.php" no Bloco de Notas (ou qualquer
+editor) e troque esta linha:
+
+    define('SENHA_ACESSO', 'minhasenha123');
+
+Coloque uma senha forte sua, por exemplo:
+
+    define('SENHA_ACESSO', 'MinhaSenh@2026!');
+
+Salve o arquivo.
+
+==========================================================
+  PASSO 1.B — ATIVAR A INTELIGÊNCIA ARTIFICIAL (OPCIONAL)
+==========================================================
+
+Pra usar a IA (criar página com 1 frase, reescrever copy,
+auditar página), você precisa de uma chave da OpenAI.
+
+ATENÇÃO — sendo honesto: não existe IA "ilimitada grátis".
+Toda IA cobra por uso. O modelo gpt-4o-mini (que o sistema
+usa) custa em torno de US$ 0,002 por página gerada. Com US$ 5
+de crédito você gera ~2.500 páginas. Praticamente ilimitado.
+
+Como ativar:
+
+  1. Vá em https://platform.openai.com/api-keys
+  2. Crie uma conta (se ainda não tem)
+  3. Adicione US$ 5 ou US$ 10 de crédito (Billing)
+  4. Clique em "Create new secret key" e copie a chave
+     (algo como: sk-proj-abc123...)
+  5. No config.php, troque:
+
+       define('OPENAI_API_KEY', '');
+
+     Por:
+
+       define('OPENAI_API_KEY', 'sk-proj-suachaveaqui');
+
+  6. Salve.
+
+Se deixar vazio, a ferramenta funciona normal SEM IA. Os
+botões de IA só vão dar mensagem dizendo que precisa de chave.
+
+==========================================================
+  PASSO 2 — SUBIR PARA A HOSTINGER
+==========================================================
+
+OPÇÃO A) Pelo Gerenciador de Arquivos da Hostinger:
+
+  1. Entre no painel hPanel da Hostinger
+  2. Vá em "Hospedagem" → seu domínio → "Gerenciador de Arquivos"
+  3. Abra a pasta "public_html"
+  4. Apague o arquivo "default.php" ou "index.html" se existir
+  5. Faça upload de TODOS os arquivos e pastas desta pasta:
+       - index.php
+       - login.php
+       - logout.php
+       - api.php
+       - config.php
+       - .htaccess
+       - INSTRUCOES.txt (opcional)
+       - pasta "paginas/" (com o .htaccess dentro)
+       - pasta "dados/" (com o .htaccess dentro)
+
+  DICA: Compacte tudo num .zip antes de subir e use a opção
+        "Extrair" do Gerenciador. É bem mais rápido.
+
+OPÇÃO B) Por FTP (FileZilla):
+
+  1. Pegue os dados FTP no hPanel ("Contas FTP")
+  2. Conecte no FileZilla
+  3. Vá para a pasta "public_html"
+  4. Arraste todos os arquivos desta pasta para lá
+
+==========================================================
+  PASSO 3 — CONFIGURAR PERMISSÕES (importante!)
+==========================================================
+
+As pastas "paginas/" e "dados/" precisam permitir escrita,
+senão o sistema não consegue salvar.
+
+No Gerenciador de Arquivos da Hostinger:
+  1. Clique com botão direito na pasta "paginas/"
+  2. Escolha "Permissões"
+  3. Coloque 755 (ou marque tudo: leitura/escrita/execução)
+  4. Repita para "dados/"
+
+==========================================================
+  PASSO 4 — USAR
+==========================================================
+
+Acesse no navegador:
+
+    https://seudominio.com/
+
+Vai aparecer a tela de login. Digite a senha que você definiu
+no config.php e pronto!
+
+Como funciona:
+
+  1. Aba "Criar / Editar": monte sua página preenchendo o
+     formulário. O preview à direita atualiza em tempo real.
+
+  2. Dê um nome (slug) à página, ex: "oferta-emagrecimento"
+     e clique em "Salvar no Meu Site".
+
+  3. A página fica disponível em:
+        https://seudominio.com/paginas/oferta-emagrecimento.html
+
+  4. Aba "Minhas Páginas": vê todas que você criou. Pode
+     editar, duplicar, copiar URL ou apagar.
+
+==========================================================
+  TIPOS DE PÁGINAS (MODELOS)
+==========================================================
+
+- ⭐ VENDAS PRO: página de vendas completa estilo Super
+  Presell — hero, problemas, solução, benefícios, depoimentos,
+  oferta com preço riscado, garantia, FAQ. A página mais
+  poderosa para converter tráfego pago.
+
+- PRESELL: pré-venda direta, formato clássico (cabeçalho,
+  imagem, texto persuasivo, botão).
+
+- VSL: para vídeo de vendas. Coloque o link de uma thumbnail
+  ou capa do vídeo no campo imagem.
+
+- QUIZ: tela de pergunta inicial estilo "Você quer X?"
+  com botões de resposta.
+
+- ADVERTORIAL: estilo notícia/matéria de jornal, ótimo para
+  campanhas que precisam de mais credibilidade.
+
+- REVIEW: análise/avaliação de produto, com estrelas,
+  prós/contras, ideal para tráfego "comparativo".
+
+- 👻 GHOST: página fantasma que redireciona em 3 segundos.
+  Usada para esconder o link de afiliado e burlar cloak.
+
+- 🍪 COOKIE REDIRECT: salva cookie de atribuição antes de
+  redirecionar (útil para campanhas com tracking).
+
+==========================================================
+  FERRAMENTAS EXTRAS (aba 🧰 Ferramentas)
+==========================================================
+
+📜 GERADOR DE POLÍTICA DE PRIVACIDADE
+   Gera uma política de privacidade LGPD-friendly em 1 clique.
+   OBRIGATÓRIA para rodar tráfego no Google e Meta.
+
+📋 GERADOR DE TERMOS DE USO
+   Termos de uso prontos pra adicionar ao rodapé.
+
+💬 BOTÃO WHATSAPP FLUTUANTE
+   Gera o código de um botão flutuante de WhatsApp pra colar
+   em qualquer página HTML.
+
+🛡️ VERIFICADOR DE COMPLIANCE (sem IA)
+   Cola seu texto e ele aponta palavras que costumam dar
+   reprovação no Google/Meta Ads (curar, milagre, garantido,
+   etc).
+
+📊 GERADOR DE CÓDIGO PIXEL + GA
+   Gera o código completo do Facebook Pixel e Google Analytics
+   pra colar em qualquer página externa.
+
+🔗 LINK CLOAKER
+   Cria uma página de redirecionamento no seu domínio que
+   esconde o link de afiliado. Útil para postar em redes
+   sociais sem revelar a fonte.
+
+🤖 AUDITORIA DE PÁGINA COM IA (precisa de OPENAI_API_KEY)
+   A IA lê sua página e dá um score de 0-100 de chance de
+   aprovação em ads, com sugestões específicas de correção.
+
+🌐 VALIDADOR DE DOMÍNIO / URL
+   Checa SSL, DNS, velocidade, mobile, meta tags, política
+   de privacidade — tudo que o Google verifica antes de
+   aprovar campanha.
+
+==========================================================
+  ✨ CRIAR COM IA (na aba Criar/Editar)
+==========================================================
+
+No topo do editor há um campo roxo "✨ Criar com IA":
+
+  1. Escreva 1 frase descrevendo sua oferta
+     Ex: "curso de inglês em 6 meses para iniciantes que
+          querem viajar"
+
+  2. Clique em "🪄 Gerar página com IA"
+
+  3. Em 5-10 segundos, a IA preenche TUDO:
+     - Título e subtítulo
+     - 3 parágrafos de copy persuasiva
+     - Nome do produto
+     - 4 problemas que seu cliente enfrenta
+     - 6 benefícios
+     - 3 estatísticas/provas sociais
+     - 3 depoimentos fictícios
+     - 4 perguntas e respostas
+
+  4. Você revisa, ajusta o que quiser, e clica em Salvar.
+
+Precisa da OPENAI_API_KEY configurada (veja Passo 1.B).
+
+==========================================================
+  ESTRUTURA DOS ARQUIVOS
+==========================================================
+
+public_html/
+├── index.php          → painel principal (protegido por login)
+├── login.php          → tela de login
+├── logout.php         → sair
+├── api.php            → backend de salvar/listar/apagar
+├── config.php         → SUA SENHA ESTÁ AQUI (não compartilhe)
+├── .htaccess          → bloqueia acesso ao config
+├── paginas/           → páginas geradas (públicas)
+│   ├── .htaccess
+│   ├── oferta1.html   ← exemplo
+│   └── oferta2.html
+└── dados/             → metadados (privado)
+    ├── .htaccess
+    ├── oferta1.json
+    └── oferta2.json
+
+==========================================================
+  PERGUNTAS FREQUENTES
+==========================================================
+
+P: Posso usar isso em outra hospedagem?
+R: Sim. Funciona em qualquer servidor com PHP 7.4 ou superior
+   (cPanel, Hostgator, Locaweb, KingHost, etc).
+
+P: É seguro? Outras pessoas podem entrar?
+R: Sim, é protegido por senha. Só quem tem a senha do
+   config.php entra no painel. As páginas geradas são
+   públicas (é o que você quer — qualquer pessoa precisa
+   poder vê-las).
+
+P: Como mudo a senha depois?
+R: Edite o config.php e troque a linha SENHA_ACESSO.
+
+P: Posso ter várias contas de usuário?
+R: Não nesta versão. É uma senha só. Se precisar de várias
+   contas, peça uma extensão.
+
+P: As páginas funcionam em celular?
+R: Sim, todos os modelos são responsivos.
+
+P: Posso colocar Facebook Pixel e Google Analytics?
+R: Sim, há campos no editor para colar seus IDs.
+
+P: Posso usar imagens da minha máquina?
+R: Não diretamente — você precisa primeiro hospedar a imagem
+   (na Hostinger mesmo, no Imgur, no Cloudinary, etc) e colar
+   o link no campo. Dá pra criar uma pasta /imagens em
+   public_html e subir suas fotos lá.
+
+P: Esqueci minha senha, e agora?
+R: Abra o config.php pelo Gerenciador de Arquivos e redefina
+   a linha SENHA_ACESSO.
+
+==========================================================
+  PROBLEMAS COMUNS
+==========================================================
+
+❌ "Erro ao salvar. Verifique as permissões..."
+   → Vá nas permissões das pastas "paginas/" e "dados/"
+     e configure para 755 ou 777.
+
+❌ Página em branco ao acessar
+   → Sua hospedagem pode estar com PHP desativado. No hPanel,
+     vá em "Avançado" → "Versão PHP" e ative PHP 7.4 ou 8.x.
+
+❌ Tela de login não aparece, dá erro 500
+   → Provavelmente o .htaccess. Renomeie temporariamente
+     para .htaccess.bak para testar.
+
+==========================================================
+  PRONTO! Aproveite e crie muitas páginas. 🚀
+==========================================================
